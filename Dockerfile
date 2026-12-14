@@ -45,7 +45,8 @@ COPY --from=assets /app/public /var/www/html/public
 COPY docker/php/php.ini /usr/local/etc/php/conf.d/laravel.ini
 COPY docker/php/php-fpm.conf /usr/local/etc/php-fpm.d/zz-laravel.conf
 COPY docker/entrypoint.sh /usr/local/bin/laravel-entrypoint
-RUN chmod +x /usr/local/bin/laravel-entrypoint && \
+RUN sed -i 's/\r$//' /usr/local/bin/laravel-entrypoint && \
+    chmod +x /usr/local/bin/laravel-entrypoint && \
     mkdir -p storage/framework/{cache,data,sessions,testing,views} storage/logs bootstrap/cache && \
     chown -R www-data:www-data /var/www/html/storage /var/www/html/bootstrap/cache
 
