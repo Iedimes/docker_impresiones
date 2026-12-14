@@ -1,0 +1,83 @@
+services:
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    restart: unless-stopped
+    environment:
+      APP_NAME: ${APP_NAME:-impresiones}
+      APP_ENV: ${APP_ENV:-production}
+      APP_KEY: ${APP_KEY:-}
+      APP_DEBUG: ${APP_DEBUG:-false}
+      APP_URL: ${APP_URL:-http://localhost:8080}
+      LIBREOFFICE_BINARY: ${LIBREOFFICE_BINARY:-soffice}
+      DB_CONNECTION: pgsql
+      DB_HOST: postgres
+      DB_PORT: 5432
+      DB_DATABASE: ${POSTGRES_DB:-printer}
+      DB_USERNAME: ${POSTGRES_USER:-postgres}
+      DB_PASSWORD: ${POSTGRES_PASSWORD:-postgres}
+      DB_CONNECTION_SECOND: sqlsrv
+      DB_HOST_SECOND: ${DB_HOST_SECOND:-host.docker.internal}
+      DB_PORT_SECOND: ${DB_PORT_SECOND:-1433}
+      DB_DATABASE_SECOND: ${DB_DATABASE_SECOND:-}
+      DB_USERNAME_SECOND: ${DB_USERNAME_SECOND:-}
+      DB_PASSWORD_SECOND: ${DB_PASSWORD_SECOND:-}
+      DB_ENCRYPT: ${DB_ENCRYPT:-yes}
+      DB_TRUST_SERVER_CERTIFICATE: ${DB_TRUST_SERVER_CERTIFICATE:-no}
+      DB_LOGIN_TIMEOUT: ${DB_LOGIN_TIMEOUT:-5}
+      LDAP_HOSTS: ${LDAP_HOSTS:-}
+      LDAP_PORT: ${LDAP_PORT:-389}
+      LDAP_BASE_DN: ${LDAP_BASE_DN:-}
+      LDAP_USER_ATTRIBUTE: ${LDAP_USER_ATTRIBUTE:-samaccountname}
+      LDAP_USER_FORMAT: ${LDAP_USER_FORMAT:-}
+      LDAP_USERNAME: ${LDAP_USERNAME:-}
+      LDAP_PASSWORD: ${LDAP_PASSWORD:-}
+      LDAP_USE_SSL: ${LDAP_USE_SSL:-false}
+      LDAP_USE_TLS: ${LDAP_USE_TLS:-false}
+      LDAP_TIMEOUT: ${LDAP_TIMEOUT:-5}
+      SESSION_DRIVER: ${SESSION_DRIVER:-file}
+      CACHE_DRIVER: ${CACHE_DRIVER:-file}
+      QUEUE_CONNECTION: ${QUEUE_CONNECTION:-sync}
+      RUN_MIGRATIONS: ${RUN_MIGRATIONS:-true}
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    volumes:
+      - app-storage:/var/www/html/storage
+      - app-public:/var/www/html/public
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+  nginx:
+    image: nginx:1.27-alpine
+    restart: unless-stopped
+    ports:
+      - "${APP_PORT:-8080}:80"
+    volumes:
+      - ./docker/nginx/default.conf:/etc/nginx/conf.d/default.conf:ro
+      - app-public:/var/www/html/public
+      - app-storage:/var/www/html/storage:ro
+    depends_on:
+      - app
+
+  postgres:
+    image: postgres:15-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-printer}
+      POSTGRES_USER: ${POSTGRES_USER:-postgres}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-postgres}
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-postgres} -d ${POSTGRES_DB:-printer}"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+volumes:
+  postgres-data:
+  app-storage:
+  app-public:
+

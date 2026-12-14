@@ -1,0 +1,183 @@
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap');
+
+:root {
+    --primary-gradient: linear-gradient(135deg, #818cf8 0%, #4f46e5 100%);
+    --secondary-gradient: linear-gradient(135deg, #c084fc 0%, #9333ea 100%);
+    --success-gradient: linear-gradient(135deg, #34d399 0%, #059669 100%);
+    --danger-gradient: linear-gradient(135deg, #f87171 0%, #dc2626 100%);
+    --brand-dark-violet: #3730a3;
+    /* Deep Royal Violet - Matching 'Generar Recibo' theme */
+    --surface-card: #ffffff;
+    --background: #f1f5f9;
+    --text-primary: #1e293b;
+    --text-secondary: #475569;
+    --border-radius: 16px;
+}
+
+/* GLOBAL BASE */
+body {
+    font-family: 'Outfit', sans-serif !important;
+    background-color: var(--background) !important;
+    color: var(--text-primary);
+    font-size: 1.5rem !important;
+}
+
+/* ADMINLTE 2 - FORCED ROYAL VIOLET HEADER AND LOGO */
+.main-header,
+.main-header .logo,
+.main-header .navbar,
+.main-header .navbar .sidebar-toggle,
+.main-header .navbar-static-top,
+.logo,
+.logo-lg,
+.logo-mini {
+    background-color: var(--brand-dark-violet) !important;
+    background: var(--brand-dark-violet) !important;
+    background-image: none !important;
+    border: none !important;
+    color: white !important;
+    box-shadow: none !important;
+    text-decoration: none !important;
+}
+
+/* SIDEBAR MATCHING VIOLET */
+.main-sidebar,
+.sidebar-dark-indigo,
+.left-side,
+.wrapper {
+    background-color: var(--brand-dark-violet) !important;
+    background: var(--brand-dark-violet) !important;
+    border: none !important;
+}
+
+/* NO UNDERLINES / NO BORDERS IN ENTIRE TOP AND SIDE AREAS */
+.main-header *,
+.logo *,
+.brand-link,
+.main-sidebar *,
+.sidebar-menu * {
+    text-decoration: none !important;
+    border-bottom: none !important;
+    border-right: none !important;
+}
+
+/* DISCRETE INTERACTION COLORS - NO BLUE */
+.main-header .navbar .sidebar-toggle:hover,
+.main-header .navbar .nav-link:hover,
+.main-header .nav-item:hover .nav-link,
+.logo:hover {
+    background-color: rgba(255, 255, 255, 0.1) !important;
+    color: white !important;
+}
+
+/* SIDEBAR MENU INTERACTION */
+.sidebar-menu>li:hover>a,
+.sidebar-menu>li.active>a {
+    background-color: rgba(255, 255, 255, 0.08) !important;
+    border-left: 4px solid #c084fc !important;
+}
+
+/* Sidebar 'Menu' Header Fix */
+.sidebar-menu>.header {
+    background: rgba(0, 0, 0, 0.1) !important;
+    /* Subtle dark overlay on violet */
+    color: rgba(255, 255, 255, 0.5) !important;
+    font-size: 0.85rem !important;
+    text-transform: uppercase !important;
+    letter-spacing: 0.05rem !important;
+    padding: 1rem 1.5rem !important;
+}
+
+/* CARDS & BOXES */
+.card,
+.box,
+.box-primary,
+.box-info,
+.card-primary,
+.card-info {
+    border: none !important;
+    border-top: none !important;
+    border-radius: var(--border-radius) !important;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05) !important;
+    background: white !important;
+    margin-bottom: 2rem !important;
+}
+
+.card-header,
+.box-header {
+    background: transparent !important;
+    border: none !important;
+    padding: 1.5rem !important;
+}
+
+/* TABLES SCALE */
+.table thead th {
+    background-color: #f8fafc !important;
+    color: var(--text-secondary) !important;
+    font-weight: 600 !important;
+    font-size: 1rem !important;
+    padding: 1.2rem !important;
+    border: none !important;
+}
+
+.table tbody td {
+    padding: 1.5rem 1.2rem !important;
+    font-size: 1.45rem !important;
+    vertical-align: middle !important;
+    border-top: 1px solid #f8fafc !important;
+}
+
+/* INVOICE PREVIEW SCALE */
+.invoice {
+    background: white !important;
+    border-radius: 12px !important;
+    padding: 3rem !important;
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1) !important;
+}
+
+.invoice-col strong {
+    font-size: 1.6rem !important;
+    color: var(--brand-dark-violet);
+    border: none !important;
+}
+
+.page-header {
+    border: none !important;
+    color: var(--text-primary) !important;
+    font-weight: 700 !important;
+}
+
+/* BUTTONS */
+.btn {
+    border-radius: 10px !important;
+    padding: 0.8rem 2rem !important;
+    font-weight: 600 !important;
+    border: none !important;
+    transition: all 0.2s ease !important;
+}
+
+.btn:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1) !important;
+}
+
+.btn-primary {
+    background: var(--primary-gradient) !important;
+}
+
+.btn-success {
+    background: var(--success-gradient) !important;
+}
+
+.btn-info {
+    background: var(--secondary-gradient) !important;
+    color: white !important;
+}
+
+/* INPUTS */
+.form-control {
+    border-radius: 10px !important;
+    border: 2px solid #e2e8f0 !important;
+    padding: 0.8rem 1rem !important;
+    height: auto !important;
+}
